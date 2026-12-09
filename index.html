@@ -891,6 +891,72 @@
         margin-top: 11px;
     }
 
+}/* MEDIATION DE LA CONSOMMATION */
+
+.mediation-button {
+    display: block;
+    margin: 15px auto;
+    padding: 11px 20px;
+    background: #fff;
+    color: #082c78;
+    border: 2px solid #e10d16;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.mediation-button:hover {
+    background: #e10d16;
+    color: #fff;
+}
+
+.mediation-dialog {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 30px;
+    border: 3px solid #082c78;
+    border-radius: 12px;
+    color: #182033;
+    line-height: 1.7;
+}
+
+.mediation-dialog::backdrop {
+    background: rgba(0,0,0,0.65);
+}
+
+.mediation-dialog h2 {
+    color: #082c78;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.mediation-dialog p {
+    margin-bottom: 15px;
+}
+
+.mediation-dialog a {
+    color: #082c78;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.mediation-close {
+    display: block;
+    margin-left: auto;
+    margin-bottom: 10px;
+    border: none;
+    background: #e10d16;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
 }
 
 </style>
@@ -1350,10 +1416,59 @@
     </div>
   </div>
 
+   <button type="button" class="mediation-button" id="openMediation">
+    ⚖️ Médiation de la consommation
+  </button>
+
+  <dialog id="mediationDialog" class="mediation-dialog">
+    <button type="button" class="mediation-close"
+      id="closeMediation" aria-label="Fermer">×</button>
+
+    <h2>Médiation de la consommation</h2>
+
+    <p>
+      Conformément aux dispositions du Code de la consommation concernant
+      « le processus de médiation des litiges de la consommation », après
+      nous avoir sollicités et à défaut de réponse vous satisfaisant,
+      vous avez la possibilité de recourir gratuitement à une procédure
+      de médiation de la consommation auprès de :
+    </p>
+
+    <p>
+      <strong>CM2C</strong><br>
+      <strong>49 rue de Ponthieu</strong><br>
+      <strong>75 008 PARIS</strong><br>
+      <strong>Tel : 01 89 47 00 14</strong><br>
+      <strong>Site internet :</strong>
+      <a href="https://www.cm2c.net/declarer-un-litige.php"
+         target="_blank" rel="noopener noreferrer">
+        https://www.cm2c.net/declarer-un-litige.php
+      </a><br>
+      <strong>Mail :</strong>
+      <a href="mailto:litiges@cm2c.net">litiges@cm2c.net</a>
+    </p>
+  </dialog>
+
   <div class="footer-bottom">
     © 2026 OCCI'BRICO — Tous droits réservés
   </div>
-</footer>
+<script>
+const mediationDialog = document.getElementById('mediationDialog');
+
+document.getElementById('openMediation').addEventListener('click', () => {
+    mediationDialog.showModal();
+});
+
+document.getElementById('closeMediation').addEventListener('click', () => {
+    mediationDialog.close();
+});
+
+mediationDialog.addEventListener('click', (event) => {
+    if (event.target === mediationDialog) {
+        mediationDialog.close();
+    }
+});
+</script>
 
 </body>
 </html>
